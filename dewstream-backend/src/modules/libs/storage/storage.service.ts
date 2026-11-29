@@ -30,11 +30,9 @@ export class StorageService {
 	}
 
 	public async upload(buffer: Buffer, key: string, mimetype: string) {
-		const cleanKey = key.replace(/^\/+/, '')
-
 		const command: PutObjectCommandInput = {
 			Bucket: this.bucket,
-			Key: cleanKey,
+			Key: this.toObjectKey(key),
 			Body: buffer,
 			ContentType: mimetype
 		}
@@ -45,7 +43,7 @@ export class StorageService {
 	public async remove(key: string) {
 		const command: DeleteObjectCommandInput = {
 			Bucket: this.bucket,
-			Key: String(key)
+			Key: this.toObjectKey(key)
 		}
 
 		try {
@@ -53,5 +51,10 @@ export class StorageService {
 		} catch (error) {
 			throw error
 		}
+	}
+
+	// paths are saved with a leading slash, object keys have none
+	private toObjectKey(path: string) {
+		return path.replace(/^\/+/, '')
 	}
 }
