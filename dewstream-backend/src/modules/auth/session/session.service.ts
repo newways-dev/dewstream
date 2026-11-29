@@ -13,7 +13,11 @@ import { TOTP } from 'otpauth'
 import { PrismaService } from '@/core/prisma/prisma.service'
 import { RedisService } from '@/core/redis/redis.service'
 import { getSessionMetadata } from '@/shared/utils/session-metadata.util'
-import { destroySession, saveSession } from '@/shared/utils/session.util'
+import {
+	clearSessionCookie,
+	destroySession,
+	saveSession
+} from '@/shared/utils/session.util'
 
 import { VerificationService } from '../verification/verification.service'
 
@@ -138,9 +142,7 @@ export class SessionService {
 	}
 
 	public async clearSession(req: Request) {
-		req.res.clearCookie(
-			this.configService.getOrThrow<string>('SESSION_NAME')
-		)
+		clearSessionCookie(req, this.configService)
 
 		return true
 	}

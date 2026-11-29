@@ -3,6 +3,7 @@ import 'reflect-metadata'
 import { ValidationPipe } from '@nestjs/common/pipes/index'
 import { ConfigService } from '@nestjs/config'
 import { NestFactory } from '@nestjs/core'
+import type { NestExpressApplication } from '@nestjs/platform-express'
 import RedisStore from 'connect-redis'
 import cookieParser from 'cookie-parser'
 import session from 'express-session'
@@ -14,10 +15,15 @@ import { ms, StringValue } from './shared/utils/ms.util'
 import { parseBoolean } from './shared/utils/parse-boolean.util'
 
 async function bootstrap() {
-	const app = await NestFactory.create(CoreModule, { rawBody: true })
+	const app = await NestFactory.create<NestExpressApplication>(CoreModule, {
+		rawBody: true
+	})
 
 	const config = app.get(ConfigService)
 	const redis = app.get(RedisService)
+
+	// one proxy in front of the app: needed to send the Secure session cookie
+	app.set('trust proxy', 1)
 
 	app.use(cookieParser(config.getOrThrow<string>('COOKIES_SECRET')))
 	app.use(config.getOrThrow<string>('GRAPHQL_PREFIX'), graphqlUploadExpress())

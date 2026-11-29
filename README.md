@@ -98,7 +98,7 @@ npm run db:seed               # demo users, categories and streams
 npm run start:dev             # http://localhost:4000/graphql
 ```
 
-The seed refers to the thumbnails in the `media/` folder (stream photo sources are listed in [`media/CREDITS.md`](media/CREDITS.md)). Upload its contents to your bucket so the images resolve. Every seeded user has the password `12345678` (development only), for example `duskrunner`.
+The seed refers to the thumbnails in the `media/` folder (stream photo sources are listed in [`media/CREDITS.md`](media/CREDITS.md)). Upload its contents to your bucket so the images resolve. With a local database every seeded user has the password `12345678`, for example `duskrunner`. With any other database the password is random unless `SEED_PASSWORD` is set, and the seed refuses to run if that database already has users.
 
 The Telegram bot is optional: with a missing or invalid `TELEGRAM_BOT_TOKEN` the API logs a warning and runs without Telegram notifications and login. LiveKit, Stripe, SMTP and storage are only called when you use the matching feature (live video, payments, emails, uploads).
 
@@ -144,7 +144,7 @@ cd dewstream-frontend && npx next typegen && npx tsc --noEmit
 cd dewstream-frontend && npm run build
 ```
 
-The backend has 45 unit tests covering the utilities (session lifetime parsing, boolean parsing, file validation), token generation against a mocked database, sign-in with two-factor authentication and deactivated accounts, sign-up when the email cannot be sent, the account cleanup job, the Telegram bot and its launcher, ownership checks, channel verification and the stream thumbnails. GitHub Actions runs the type checks, both builds and the tests on every push and pull request.
+The backend has 48 unit tests covering the utilities (session lifetime parsing, boolean parsing, file validation), token generation against a mocked database, sign-in with two-factor authentication and deactivated accounts, sign-up when the email cannot be sent, the account cleanup job, the Telegram bot and its launcher, ownership checks, channel verification, file storage keys, demo account passwords and the stream thumbnails. GitHub Actions runs the type checks, both builds and the tests on every push and pull request.
 
 ## Known limitations
 

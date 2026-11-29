@@ -30,6 +30,12 @@ export function saveSession(
 	})
 }
 
+export function clearSessionCookie(req: Request, configService: ConfigService) {
+	req.res?.clearCookie(configService.getOrThrow<string>('SESSION_NAME'), {
+		domain: configService.getOrThrow<string>('SESSION_DOMAIN')
+	})
+}
+
 export function destroySession(req: Request, configService: ConfigService) {
 	return new Promise((resolve, reject) => {
 		req.session.destroy(err => {
@@ -41,9 +47,7 @@ export function destroySession(req: Request, configService: ConfigService) {
 				)
 			}
 
-			req.res?.clearCookie(
-				configService.getOrThrow<string>('SESSION_NAME')
-			)
+			clearSessionCookie(req, configService)
 
 			resolve(true)
 		})

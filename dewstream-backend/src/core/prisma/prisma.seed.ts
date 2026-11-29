@@ -7,6 +7,7 @@ import { expand } from 'dotenv-expand'
 import { Prisma, PrismaClient } from '@/generated/prisma/client'
 
 import { CATEGORIES } from './data/categories.data'
+import { DEMO_EMAIL_DOMAIN, demoPassword, isLocalDatabase } from './data/demo-accounts'
 import { streamThumbnail } from './data/stream-thumbnails'
 import { STREAMS } from './data/streams.data'
 import { USERNAMES } from './data/users.data'
@@ -28,6 +29,20 @@ const prisma = new PrismaClient({
 async function main() {
 	try {
 		Logger.log('Start of database population')
+
+		// the seed starts by deleting all users: never do that to a live site
+		if (
+			!isLocalDatabase(process.env.POSTGRES_URI) &&
+			(await prisma.user.count()) > 0
+		) {
+			throw new Error(
+				'This is not a local database and it already has users. The seed would delete them.'
+			)
+		}
+
+		const passwordHash = await hash(
+			demoPassword(process.env.POSTGRES_URI, process.env.SEED_PASSWORD)
+		)
 
 		await prisma.$transaction([
 			prisma.user.deleteMany(),
@@ -72,8 +87,8 @@ async function main() {
 				if (!userExists) {
 					const createdUser = await tx.user.create({
 						data: {
-							email: `${username}@dewstream.com`,
-							password: await hash('12345678'),
+							email: `${username}@${DEMO_EMAIL_DOMAIN}`,
+							password: passwordHash,
 							username,
 							displayName: username,
 							avatar: `/channels/${username}.webp`,

@@ -1,0 +1,46 @@
+# Backend on Render. Values marked "sync: false" are entered in the Render dashboard
+# and never stored in the repository.
+services:
+  - type: web
+    name: dewstream-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: dewstream-backend
+    # the build needs the dev dependencies although NODE_ENV is production
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node dist/main
+    envVars:
+      - { key: NODE_VERSION, value: '22' }
+      - { key: NODE_ENV, value: production }
+      - { key: APPLICATION_PORT, value: '10000' }
+      - { key: GRAPHQL_PREFIX, value: /graphql }
+      - { key: ALLOWED_ORIGIN, value: 'https://dewstream.katelagutin.com' }
+      - { key: SESSION_DOMAIN, value: dewstream.katelagutin.com }
+      - { key: SESSION_NAME, value: session }
+      - { key: SESSION_MAX_AGE, value: 30d }
+      - { key: SESSION_HTTP_ONLY, value: 'true' }
+      - { key: SESSION_SECURE, value: 'true' }
+      - { key: SESSION_FOLDER, value: 'sessions:' }
+      - { key: SESSION_SECRET, generateValue: true }
+      - { key: COOKIES_SECRET, generateValue: true }
+      - { key: POSTGRES_URI, sync: false }
+      - { key: REDIS_URI, sync: false }
+      - { key: MAIL_HOST, value: smtp.resend.com }
+      # Render's free plan blocks the usual SMTP ports
+      - { key: MAIL_PORT, value: '2587' }
+      - { key: MAIL_LOGIN, value: resend }
+      - { key: MAIL_PASSWORD, sync: false }
+      - { key: MAIL_FROM, sync: false }
+      - { key: MAIL_SUPPORT, sync: false }
+      - { key: S3_ENDPOINT, sync: false }
+      - { key: S3_REGION, value: auto }
+      - { key: S3_BUCKET_NAME, sync: false }
+      - { key: S3_ACCESS_KEY_ID, sync: false }
+      - { key: S3_SECRET_ACCESS_KEY, sync: false }
+      - { key: LIVEKIT_API_URL, sync: false }
+      - { key: LIVEKIT_API_KEY, sync: false }
+      - { key: LIVEKIT_API_SECRET, sync: false }
+      - { key: STRIPE_SECRET_KEY, sync: false }
+      - { key: STRIPE_WEBHOOK_SECRET, sync: false }
+      - { key: TELEGRAM_BOT_TOKEN, sync: false }

@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common'
 import { Cron, CronExpression } from '@nestjs/schedule'
 
+import { DEMO_EMAIL_DOMAIN } from '@/core/prisma/data/demo-accounts'
 import { PrismaService } from '@/core/prisma/prisma.service'
 
 import { MailService } from '../libs/mail/mail.service'
@@ -74,7 +75,14 @@ export class CronService {
 	public async notifyUsersEnableTwoFactor() {
 		const users = await this.prismaService.user.findMany({
 			where: {
-				isTotpEnabled: false
+				isTotpEnabled: false,
+				isEmailVerified: true,
+				isDeactivated: false,
+				NOT: {
+					email: {
+						endsWith: `@${DEMO_EMAIL_DOMAIN}`
+					}
+				}
 			},
 			include: {
 				notificationSettings: true
