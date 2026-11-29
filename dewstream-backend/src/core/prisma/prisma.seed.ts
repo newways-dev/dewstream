@@ -7,6 +7,7 @@ import { expand } from 'dotenv-expand'
 import { Prisma, PrismaClient } from '@/generated/prisma/client'
 
 import { CATEGORIES } from './data/categories.data'
+import { streamThumbnail } from './data/stream-thumbnails'
 import { STREAMS } from './data/streams.data'
 import { USERNAMES } from './data/users.data'
 
@@ -46,6 +47,9 @@ async function main() {
 		const categoriesBySlug = Object.fromEntries(
 			categories.map(category => [category.slug, category])
 		)
+
+		// how many streams each category already has, to rotate its thumbnails
+		const streamsPerCategory: Record<string, number> = {}
 
 		await prisma.$transaction(async tx => {
 			for (const username of USERNAMES) {
@@ -104,10 +108,16 @@ async function main() {
 							Math.floor(Math.random() * randomTitles.length)
 						]
 
+					const position = streamsPerCategory[randomCategory.slug] ?? 0
+					streamsPerCategory[randomCategory.slug] = position + 1
+
 					await tx.stream.create({
 						data: {
 							title: randomTitle,
-							thumbnailUrl: `/streams/${createdUser.username}.webp`,
+							thumbnailUrl: streamThumbnail(
+								randomCategory.slug,
+								position
+							),
 							user: {
 								connect: {
 									id: createdUser.id

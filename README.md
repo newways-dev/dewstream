@@ -98,7 +98,7 @@ npm run db:seed               # demo users, categories and streams
 npm run start:dev             # http://localhost:4000/graphql
 ```
 
-The seed refers to the thumbnails in the `media/` folder. Upload its contents to your bucket so the images resolve. Every seeded user has the password `12345678` (development only), for example `duskrunner`.
+The seed refers to the thumbnails in the `media/` folder (stream photo sources are listed in [`media/CREDITS.md`](media/CREDITS.md)). Upload its contents to your bucket so the images resolve. Every seeded user has the password `12345678` (development only), for example `duskrunner`.
 
 The Telegram bot is optional: with a missing or invalid `TELEGRAM_BOT_TOKEN` the API logs a warning and runs without Telegram notifications and login. LiveKit, Stripe, SMTP and storage are only called when you use the matching feature (live video, payments, emails, uploads).
 
@@ -144,7 +144,7 @@ cd dewstream-frontend && npx next typegen && npx tsc --noEmit
 cd dewstream-frontend && npm run build
 ```
 
-The backend has 27 unit tests covering the utilities (session lifetime parsing, boolean parsing, file validation), token generation against a mocked database, the account cleanup job and the Telegram bot launcher. GitHub Actions runs the type checks, both builds and the tests on every push and pull request.
+The backend has 29 unit tests covering the utilities (session lifetime parsing, boolean parsing, file validation), token generation against a mocked database, the account cleanup job, the Telegram bot launcher and the stream thumbnails. GitHub Actions runs the type checks, both builds and the tests on every push and pull request.
 
 ## Known limitations
 

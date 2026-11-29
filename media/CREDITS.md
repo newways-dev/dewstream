@@ -1,0 +1,59 @@
+# Stream thumbnail sources
+
+All photos listed below are published under CC0 (public domain dedication) according to the Openverse catalogue.
+
+| File | Source page |
+| --- | --- |
+| `streams/the-last-of-us-1.webp` | [rawpixel](https://www.rawpixel.com/image/6030267/abandoned-building-free-public-domain-cc0-photo) |
+| `streams/the-last-of-us-2.webp` | [rawpixel](https://www.rawpixel.com/image/5907666/photo-image-public-domain-art-free) |
+| `streams/the-last-of-us-3.webp` | [rawpixel](https://www.rawpixel.com/image/6023785/photo-image-public-domain-art-house) |
+| `streams/the-last-of-us-4.webp` | [rawpixel](https://www.rawpixel.com/image/3287826/free-photo-image-abandoned-urbex-industrial-decay) |
+| `streams/fallout-1.webp` | [stocksnap](https://stocksnap.io/photo/abandoned-desolate-EXGI9RIO44) |
+| `streams/fallout-2.webp` | [stocksnap](https://stocksnap.io/photo/abandoned-train-UNIEPUEXY2) |
+| `streams/fallout-3.webp` | [stocksnap](https://stocksnap.io/photo/abandoned-old-W225D3DIHU) |
+| `streams/fallout-4.webp` | [rawpixel](https://www.rawpixel.com/image/6035555/photo-image-background-public-domain-window) |
+| `streams/metro-exodus-1.webp` | [stocksnap](https://stocksnap.io/photo/tunnel-road-WP59DNNL2G) |
+| `streams/metro-exodus-2.webp` | [stocksnap](https://stocksnap.io/photo/tunnel-road-BX8N8Q4K68) |
+| `streams/metro-exodus-3.webp` | [stocksnap](https://stocksnap.io/photo/architecture-tunnels-Q7IIN47K1B) |
+| `streams/metro-exodus-4.webp` | [stocksnap](https://stocksnap.io/photo/oslo-tunnel-3B8MTHOB2L) |
+| `streams/it-courses-1.webp` | [stocksnap](https://stocksnap.io/photo/code-coding-FSPLFPQBCZ) |
+| `streams/it-courses-2.webp` | [stocksnap](https://stocksnap.io/photo/macbook-computer-6UHHE19YG7) |
+| `streams/it-courses-3.webp` | [stocksnap](https://stocksnap.io/photo/coding-business-DZ1EFM9PIK) |
+| `streams/it-courses-4.webp` | [stocksnap](https://stocksnap.io/photo/coding-programming-PBTF1NEBCG) |
+| `streams/music-1.webp` | [stocksnap](https://stocksnap.io/photo/guy-man-T9FBXCLG7C) |
+| `streams/music-2.webp` | [stocksnap](https://stocksnap.io/photo/playing-guitar-KDAPLBMD4J) |
+| `streams/music-3.webp` | [stocksnap](https://stocksnap.io/photo/guy-man-EOG6UD4Z29) |
+| `streams/music-4.webp` | [stocksnap](https://stocksnap.io/photo/crafts-hobby-TI0W5N55M6) |
+| `streams/learn-english-1.webp` | [stocksnap](https://stocksnap.io/photo/dictionary-page-5XE0W4SL20) |
+| `streams/learn-english-2.webp` | [stocksnap](https://stocksnap.io/photo/dictionary-page-NVBQASDOSF) |
+| `streams/learn-english-3.webp` | [stocksnap](https://stocksnap.io/photo/dictionary-page-ELRF6CYOHI) |
+| `streams/learn-english-4.webp` | [stocksnap](https://stocksnap.io/photo/dictionary-page-7NBP2AUKA0) |
+| `streams/learn-german-1.webp` | [stocksnap](https://stocksnap.io/photo/berlin-germany-8A981F99AC) |
+| `streams/learn-german-2.webp` | [rawpixel](https://www.rawpixel.com/image/519919/free-photo-image-berlin-germany-skyline) |
+| `streams/learn-german-3.webp` | [rawpixel](https://www.rawpixel.com/image/3296031/free-photo-image-yellow-city-10178-berlin) |
+| `streams/learn-german-4.webp` | [rawpixel](https://www.rawpixel.com/image/432162/free-photo-image-berlin-city-view-germany-landscape) |
+| `streams/art-1.webp` | [stocksnap](https://stocksnap.io/photo/painting-painter-BEWOYG4VRW) |
+| `streams/art-2.webp` | [stocksnap](https://stocksnap.io/photo/abstract-art-J8HQTPQR4I) |
+| `streams/art-3.webp` | [stocksnap](https://stocksnap.io/photo/abstract-painting-AMQNKBXFIQ) |
+| `streams/art-4.webp` | [stocksnap](https://stocksnap.io/photo/paint-painting-YY0CCTBU9W) |
+| `streams/cooking-1.webp` | [stocksnap](https://stocksnap.io/photo/restaurant-kitchen-0HCMIT272C) |
+| `streams/cooking-2.webp` | [stocksnap](https://stocksnap.io/photo/fryingpan-food-DFZV36VZW4) |
+| `streams/cooking-3.webp` | [stocksnap](https://stocksnap.io/photo/pasta-flour-I4MIIMHZ5M) |
+| `streams/cooking-4.webp` | [stocksnap](https://stocksnap.io/photo/spaghetti-pasta-A06F9A9896) |
+| `streams/fitness-1.webp` | [stocksnap](https://stocksnap.io/photo/girl-woman-ZFIQC5CZRP) |
+| `streams/fitness-2.webp` | [stocksnap](https://stocksnap.io/photo/gym-interior-LNCLN1NE6K) |
+| `streams/fitness-3.webp` | [stocksnap](https://stocksnap.io/photo/woman-sneakers-7SOVYEAFVL) |
+| `streams/fitness-4.webp` | [stocksnap](https://stocksnap.io/photo/male-fitness-XLGET53CAN) |
+| `streams/science-space-1.webp` | [stocksnap](https://stocksnap.io/photo/night-sky-3O51V5Q49Q) |
+| `streams/science-space-2.webp` | [stocksnap](https://stocksnap.io/photo/stars-galaxy-Y8CKB0O8C2) |
+| `streams/science-space-3.webp` | [stocksnap](https://stocksnap.io/photo/stars-galaxy-J8MJO7EQFM) |
+| `streams/science-space-4.webp` | [stocksnap](https://stocksnap.io/photo/stars-galaxy-EKBP8Q0PG1) |
+| `streams/book-club-1.webp` | [stocksnap](https://stocksnap.io/photo/reading-books-PLRKIF9VCU) |
+| `streams/book-club-2.webp` | [stocksnap](https://stocksnap.io/photo/reading-book-8V3GHMVOL4) |
+| `streams/book-club-3.webp` | [rawpixel](https://www.rawpixel.com/image/5926283/photo-image-book-public-domain-hands) |
+| `streams/book-club-4.webp` | [rawpixel](https://www.rawpixel.com/image/5912134/image-book-public-domain-hands) |
+| `streams/history-1.webp` | [stocksnap](https://stocksnap.io/photo/compass-map-UGFCFONZQA) |
+| `streams/history-2.webp` | [rawpixel](https://www.rawpixel.com/image/5904413/photo-image-background-public-domain-wooden) |
+| `streams/history-3.webp` | [rawpixel](https://www.rawpixel.com/image/7666780/image-art-vintage-public-domain) |
+| `streams/history-4.webp` | [rawpixel](https://www.rawpixel.com/image/5924514/photo-image-paper-book-public-domain) |
+| `categories/fallout.webp` | [stocksnap](https://stocksnap.io/photo/abandoned-old-W225D3DIHU) |
