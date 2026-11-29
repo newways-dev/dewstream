@@ -1,4 +1,8 @@
-import { ConflictException, Injectable } from '@nestjs/common'
+import {
+	ConflictException,
+	Injectable,
+	NotFoundException
+} from '@nestjs/common'
 import { FileUpload } from 'graphql-upload-ts'
 import sharp from 'sharp'
 
@@ -160,15 +164,17 @@ export class ProfileService {
 		return true
 	}
 
-	public async reorderSocialLinks(list: SocialLinkOrderInput[]) {
+	public async reorderSocialLinks(user: User, list: SocialLinkOrderInput[]) {
 		if (!list.length) {
 			return
 		}
 
 		const updatePromises = list.map(socialLink => {
-			return this.prismaService.socialLink.update({
+			// updateMany: links of other users do not match and stay untouched
+			return this.prismaService.socialLink.updateMany({
 				where: {
-					id: socialLink.id
+					id: socialLink.id,
+					userId: user.id
 				},
 				data: {
 					position: socialLink.position
@@ -181,12 +187,17 @@ export class ProfileService {
 		return true
 	}
 
-	public async updateSocialLink(id: string, input: SocialLinkInput) {
+	public async updateSocialLink(
+		user: User,
+		id: string,
+		input: SocialLinkInput
+	) {
 		const { title, url } = input
 
-		await this.prismaService.socialLink.update({
+		const { count } = await this.prismaService.socialLink.updateMany({
 			where: {
-				id
+				id,
+				userId: user.id
 			},
 			data: {
 				title,
@@ -194,15 +205,24 @@ export class ProfileService {
 			}
 		})
 
+		if (!count) {
+			throw new NotFoundException('Link not found')
+		}
+
 		return true
 	}
 
-	public async removeSocialLink(id: string) {
-		await this.prismaService.socialLink.delete({
+	public async removeSocialLink(user: User, id: string) {
+		const { count } = await this.prismaService.socialLink.deleteMany({
 			where: {
-				id
+				id,
+				userId: user.id
 			}
 		})
+
+		if (!count) {
+			throw new NotFoundException('Link not found')
+		}
 
 		return true
 	}

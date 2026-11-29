@@ -81,6 +81,7 @@ export enum IngressInput {
 export type LoginInput = {
   login: string;
   password: string;
+  pin?: string | null | undefined;
 };
 
 export type NewPasswordInput = {

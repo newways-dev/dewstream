@@ -46,7 +46,7 @@ export class TotpService {
 		const delta = totp.validate({ token: pin })
 
 		if (delta === null) {
-			throw new BadRequestException('Ivalid code')
+			throw new BadRequestException('Invalid code')
 		}
 
 		await this.prismaService.user.update({

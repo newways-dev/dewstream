@@ -70,10 +70,12 @@ export class PlanService {
 		return true
 	}
 
-	public async remove(planId: string) {
-		const plan = await this.prismaService.sponsorshipPlan.findUnique({
+	public async remove(user: User, planId: string) {
+		// someone else's plan is reported the same way as a missing one
+		const plan = await this.prismaService.sponsorshipPlan.findFirst({
 			where: {
-				id: planId
+				id: planId,
+				channelId: user.id
 			}
 		})
 

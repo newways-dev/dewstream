@@ -141,6 +141,7 @@ type LocationModel {
 input LoginInput {
   login: String!
   password: String!
+  pin: String
 }
 
 type MakePaymentModel {

@@ -126,7 +126,7 @@ export class WebhookService {
 			const channelId = session.metadata.channelId
 
 			const expiresAt = new Date()
-			expiresAt.setDate(expiresAt.getDay() + 30)
+			expiresAt.setDate(expiresAt.getDate() + 30)
 
 			const sponsorshipSubscription =
 				await this.prismaService.sponsorshipSubscription.create({

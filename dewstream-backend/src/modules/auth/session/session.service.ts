@@ -8,6 +8,7 @@ import {
 import { ConfigService } from '@nestjs/config'
 import { verify } from 'argon2'
 import type { Request } from 'express'
+import { TOTP } from 'otpauth'
 
 import { PrismaService } from '@/core/prisma/prisma.service'
 import { RedisService } from '@/core/redis/redis.service'
@@ -78,7 +79,7 @@ export class SessionService {
 	}
 
 	public async login(req: Request, input: LoginInput, userAgent: string) {
-		const { login, password } = input
+		const { login, password, pin } = input
 
 		const user = await this.prismaService.user.findFirst({
 			where: {
@@ -89,7 +90,8 @@ export class SessionService {
 			}
 		})
 
-		if (!user) {
+		// a deactivated account waits for deletion and must not be usable
+		if (!user || user.isDeactivated) {
 			throw new NotFoundException('User not found')
 		}
 
@@ -105,6 +107,25 @@ export class SessionService {
 			throw new BadRequestException(
 				'Account is not verified. Please check your email for the verification link.'
 			)
+		}
+
+		if (user.isTotpEnabled) {
+			// no session yet: the client has to send the same request with a code
+			if (!pin) {
+				return { message: 'A two-factor code is required' }
+			}
+
+			const totp = new TOTP({
+				issuer: 'Dewstream',
+				label: user.email,
+				algorithm: 'SHA1',
+				digits: 6,
+				secret: user.totpSecret
+			})
+
+			if (totp.validate({ token: pin, window: 1 }) === null) {
+				throw new UnauthorizedException('Invalid two-factor code')
+			}
 		}
 
 		const metadata = getSessionMetadata(req, userAgent)
