@@ -10,7 +10,11 @@ export default function manifest(): MetadataRoute.Manifest {
 		display: 'standalone',
 		orientation: 'portrait',
 		background_color: '#1F2128',
-		theme_color: '#18b9AE'
-		// Add `icons` (256x256 and 512x512 PNG) here once the app has its own artwork
+		theme_color: '#EC4899',
+		icons: [192, 512].map(size => ({
+			src: `/icons/icon-${size}.png`,
+			sizes: `${size}x${size}`,
+			type: 'image/png'
+		}))
 	}
 }

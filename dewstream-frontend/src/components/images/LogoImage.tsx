@@ -2,42 +2,29 @@ export function LogoImage() {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
-			xmlnsXlink='http://www.w3.org/1999/xlink'
-			viewBox='0 0 2400 2800'
-			xmlSpace='preserve'
+			viewBox='0 0 48 48'
 			width={42}
 			height={42}
 		>
 			<title>Logo</title>
-			<g>
-				<polygon
-					className='fill-white'
-					points='2200,1300 1800,1700 1400,1700 1050,2050 1050,1700 600,1700 600,200 2200,200 	'
-				/>
-				<g>
-					<g id='Layer_1-2'>
-						<path
-							className='fill-primary'
-							d='M500,0L0,500v1800h600v500l500-500h400l900-900V0H500z M2200,1300l-400,400h-400l-350,350v-350H600V200h1600
-					V1300z'
-						/>
-						<rect
-							x='1700'
-							y='550'
-							className='fill-primary'
-							width='200'
-							height='600'
-						/>
-						<rect
-							x='1150'
-							y='550'
-							className='fill-primary'
-							width='200'
-							height='600'
-						/>
-					</g>
-				</g>
-			</g>
+			<rect
+				x='1'
+				y='1'
+				width='46'
+				height='46'
+				rx='13'
+				className='fill-primary'
+			/>
+			<path
+				className='fill-white'
+				d='M24 9C24 9 13 21 13 28a11 11 0 0 0 22 0C35 21 24 9 24 9Z'
+			/>
+			<path
+				className='fill-primary stroke-primary'
+				strokeWidth='1.5'
+				strokeLinejoin='round'
+				d='M21 23v10l9-5Z'
+			/>
 		</svg>
 	)
 }
