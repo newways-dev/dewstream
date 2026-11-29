@@ -32,6 +32,7 @@ import {
 
 import {
 	type TypeCreatePlanSchema,
+	type TypeCreatePlanSchemaInput,
 	createPlanSchema
 } from '@/schemas/plan/create-plan.schema'
 
@@ -41,7 +42,11 @@ export function CreatePlanForm() {
 	const [isOpen, setIsOpen] = useState(false)
 	const { refetch } = useFindMySponsorshipPlansQuery()
 
-	const form = useForm<TypeCreatePlanSchema>({
+	const form = useForm<
+		TypeCreatePlanSchemaInput,
+		unknown,
+		TypeCreatePlanSchema
+	>({
 		resolver: zodResolver(createPlanSchema),
 		defaultValues: {
 			title: '',

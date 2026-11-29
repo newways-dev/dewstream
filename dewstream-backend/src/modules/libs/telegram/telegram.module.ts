@@ -4,6 +4,7 @@ import { TelegrafModule } from 'nestjs-telegraf'
 
 import { getTelegrafConfig } from '@/core/config/telegraf.config'
 
+import { TelegramBotLauncher } from './telegram-bot.launcher'
 import { TelegramService } from './telegram.service'
 
 @Global()
@@ -15,7 +16,7 @@ import { TelegramService } from './telegram.service'
 			inject: [ConfigService]
 		})
 	],
-	providers: [TelegramService],
+	providers: [TelegramService, TelegramBotLauncher],
 	exports: [TelegramService]
 })
 export class TelegramModule {}

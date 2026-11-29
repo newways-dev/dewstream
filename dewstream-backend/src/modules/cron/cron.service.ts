@@ -18,11 +18,11 @@ export class CronService {
 		private readonly storageService: StorageService
 	) {}
 
-	// @Cron('*/10 * * * * *')
-	@Cron(CronExpression.EVERY_10_SECONDS)
+	// Accounts are kept for seven days after deactivation, then deleted
+	@Cron(CronExpression.EVERY_DAY_AT_3AM)
 	public async deleteDeactivatedAccounts() {
 		const sevenDaysAgo = new Date()
-		sevenDaysAgo.setDate(sevenDaysAgo.getSeconds() - 10)
+		sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7)
 
 		const deactivatedAccounts = await this.prismaService.user.findMany({
 			where: {

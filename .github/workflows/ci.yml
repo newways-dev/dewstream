@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dewstream-backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dewstream-backend/package-lock.json
+
+      # postinstall runs `prisma generate`
+      - run: npm ci
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npx nest build
+
+      - name: Unit tests
+        run: npx vitest run
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dewstream-frontend
+    env:
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXT_PUBLIC_SERVER_URL: http://localhost:4000/graphql
+      NEXT_PUBLIC_WEBSOCKET_URL: ws://localhost:4000/graphql
+      NEXT_PUBLIC_MEDIA_URL: https://example.r2.dev
+      NEXT_PUBLIC_LIVEKIT_WS_URL: wss://example.livekit.cloud
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dewstream-frontend/package-lock.json
+
+      - run: npm ci
+
+      # GraphQL types are generated from the backend schema file in this repo
+      - name: Generate GraphQL types
+        run: npm run codegen
+
+      - name: Type check
+        run: npx next typegen && npx tsc --noEmit
+
+      - name: Production build
+        run: npm run build

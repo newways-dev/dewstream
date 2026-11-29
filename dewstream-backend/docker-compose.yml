@@ -1,5 +1,3 @@
-version: "3.7"
-
 services:
     db:
         container_name: postgres
@@ -8,11 +6,26 @@ services:
         environment:
             - POSTGRES_USER=${POSTGRES_USER}
             - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-            - POSTGRES_DATABASE=${POSTGRES_DATABASE}
+            - POSTGRES_DB=${POSTGRES_DATABASE}
         ports:
             - 5433:5432
         volumes:
             - postgres_data:/var/lib/postgresql/data
+        networks:
+            - dewstream-backend
+
+    # Local mail server for development: it catches every email the app sends.
+    # Open http://localhost:8025 to read them (verification links, password recovery ...)
+    mailpit:
+        container_name: mailpit
+        image: axllent/mailpit:latest
+        restart: always
+        environment:
+            - MP_SMTP_AUTH_ACCEPT_ANY=1
+            - MP_SMTP_AUTH_ALLOW_INSECURE=1
+        ports:
+            - 1025:1025
+            - 8025:8025
         networks:
             - dewstream-backend
 

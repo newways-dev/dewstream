@@ -90,7 +90,7 @@ export function ChangeAvatarForm() {
 												? URL.createObjectURL(
 														field.value
 													)
-												: field.value
+												: (field.value ?? null)
 									}}
 									size='xl'
 								/>

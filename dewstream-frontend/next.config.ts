@@ -5,6 +5,8 @@ const withNextIntl = createNextIntlPlugin('./src/libs/i18n/request.ts')
 
 const nextConfig: NextConfig = {
 	reactStrictMode: true,
+	// keep `next dev` from generating extra markdown files in the project
+	agentRules: false,
 	images: {
 		remotePatterns: [
 			{

@@ -1,5 +1,19 @@
+# dependencies and build output
 node_modules/
-.env
 dist/
 build/
+.next/
+*.tsbuildinfo
+
+# environment: never commit real values, keep the examples
+.env
+.env.*
+!.env.example
+
+# logs and editor files
 *.log
+.idea/
+
+# generated code
+dewstream-backend/src/generated/
+
