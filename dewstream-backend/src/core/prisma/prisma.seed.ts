@@ -22,7 +22,8 @@ const prisma = new PrismaClient({
 	adapter,
 	transactionOptions: {
 		maxWait: 5000,
-		timeout: 10000,
+		// one transaction for all channels: a hosted database needs far longer than a local one
+		timeout: 180000,
 		isolationLevel: Prisma.TransactionIsolationLevel.Serializable
 	}
 })
