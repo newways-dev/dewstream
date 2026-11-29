@@ -606,18 +606,18 @@
 	"utils": {
 		"formatDate": {
 			"months": {
-				"january": "januar",
-				"february": "februar",
-				"march": "märz",
-				"april": "april",
-				"may": "mai",
-				"june": "juni",
-				"july": "juli",
-				"august": "august",
-				"september": "september",
-				"october": "oktober",
-				"november": "november",
-				"december": "dezember"
+				"january": "Januar",
+				"february": "Februar",
+				"march": "März",
+				"april": "April",
+				"may": "Mai",
+				"june": "Juni",
+				"july": "Juli",
+				"august": "August",
+				"september": "September",
+				"october": "Oktober",
+				"november": "November",
+				"december": "Dezember"
 			}
 		}
 	}

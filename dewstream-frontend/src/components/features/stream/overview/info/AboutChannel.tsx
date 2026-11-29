@@ -32,7 +32,7 @@ export function AboutChannel({ channel }: AboutChannelProps) {
 					<span className='font-semibold'>
 						{channel.followings?.length}
 					</span>{' '}
-					{t('followersCount')}
+					{t('followersCount', { count: channel.followings?.length ?? 0 })}
 				</div>
 				<div className='text-muted-foreground text-[15px]'>
 					{channel.bio ?? t('noDescription')}

@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
+import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 
@@ -38,6 +39,7 @@ interface ChangeInfoFormProps {
 
 export function ChangeInfoForm({ stream }: ChangeInfoFormProps) {
 	const t = useTranslations('stream.settings.info')
+	const router = useRouter()
 
 	const { data } = useFindAllCategoriesQuery()
 	const categories = data?.findAllCategories ?? []
@@ -52,6 +54,7 @@ export function ChangeInfoForm({ stream }: ChangeInfoFormProps) {
 
 	const [update, { loading: isLoadingUpdate }] = useChangeStreamInfoMutation({
 		onCompleted() {
+			router.refresh() // shows the new title on the channel page
 			toast.success(t('successMessage'))
 		},
 		onError() {
