@@ -5,6 +5,7 @@ import { FollowModel } from '@/modules/follow/models/follow.model'
 import { NotificationSettingsModel } from '@/modules/notification/models/notification-settings.model'
 import { PlanModel } from '@/modules/sponsorship/plan/models/plan.model'
 import { StreamModel } from '@/modules/stream/models/stream.model'
+import { ownUserField } from '@/shared/middlewares/owner-only.middleware'
 
 import { SocialLinkModel } from '../../profile/models/social-link.model'
 
@@ -13,10 +14,10 @@ export class UserModel implements User {
 	@Field(() => ID)
 	public id: string
 
-	@Field(() => String)
+	@Field(() => String, { nullable: true, middleware: [ownUserField] })
 	public email: string
 
-	@Field(() => String)
+	// no @Field: the password hash is never part of the API
 	public password: string
 
 	@Field(() => String)
@@ -31,7 +32,7 @@ export class UserModel implements User {
 	@Field(() => String, { nullable: true })
 	public bio: string
 
-	@Field(() => String, { nullable: true })
+	@Field(() => String, { nullable: true, middleware: [ownUserField] })
 	public telegramId: string
 
 	@Field(() => Boolean)
@@ -43,7 +44,7 @@ export class UserModel implements User {
 	@Field(() => Boolean)
 	public isTotpEnabled: boolean
 
-	@Field(() => String, { nullable: true })
+	// no @Field: the two-factor secret is never part of the API
 	public totpSecret: string
 
 	@Field(() => Boolean)

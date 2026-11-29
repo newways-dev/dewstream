@@ -4,6 +4,7 @@ import { Stream } from '@/generated/prisma/client'
 import { UserModel } from '@/modules/auth/account/models/user.model'
 import { CategoryModel } from '@/modules/category/models/category.model'
 import { ChatMessageModel } from '@/modules/chat/models/chat-message.model'
+import { ownerOnlyField } from '@/shared/middlewares/owner-only.middleware'
 
 @ObjectType()
 export class StreamModel implements Stream {
@@ -16,13 +17,13 @@ export class StreamModel implements Stream {
 	@Field(() => String, { nullable: true })
 	public thumbnailUrl: string
 
-	@Field(() => String, { nullable: true })
+	@Field(() => String, { nullable: true, middleware: [ownerOnlyField] })
 	public ingressId: string
 
-	@Field(() => String, { nullable: true })
+	@Field(() => String, { nullable: true, middleware: [ownerOnlyField] })
 	public serverUrl: string
 
-	@Field(() => String, { nullable: true })
+	@Field(() => String, { nullable: true, middleware: [ownerOnlyField] })
 	public streamKey: string
 
 	@Field(() => Boolean)

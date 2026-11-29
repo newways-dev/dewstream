@@ -369,7 +369,7 @@ type UserModel {
   createdAt: DateTime!
   deactivatedAt: DateTime
   displayName: String!
-  email: String!
+  email: String
   followings: [FollowModel!]
   id: ID!
   isDeactivated: Boolean!
@@ -377,12 +377,10 @@ type UserModel {
   isTotpEnabled: Boolean!
   isVerified: Boolean!
   notificationSettings: NotificationSettingsModel!
-  password: String!
   socialLinks: [SocialLinkModel!]!
   sponsorshipPlans: [PlanModel!]
   stream: StreamModel!
   telegramId: String
-  totpSecret: String
   updatedAt: DateTime!
   username: String!
 }
