@@ -144,7 +144,7 @@ cd dewstream-frontend && npx next typegen && npx tsc --noEmit
 cd dewstream-frontend && npm run build
 ```
 
-The backend has 43 unit tests covering the utilities (session lifetime parsing, boolean parsing, file validation), token generation against a mocked database, sign-in with two-factor authentication and deactivated accounts, sign-up when the email cannot be sent, the account cleanup job, the Telegram bot and its launcher, ownership checks and the stream thumbnails. GitHub Actions runs the type checks, both builds and the tests on every push and pull request.
+The backend has 45 unit tests covering the utilities (session lifetime parsing, boolean parsing, file validation), token generation against a mocked database, sign-in with two-factor authentication and deactivated accounts, sign-up when the email cannot be sent, the account cleanup job, the Telegram bot and its launcher, ownership checks, channel verification and the stream thumbnails. GitHub Actions runs the type checks, both builds and the tests on every push and pull request.
 
 ## Known limitations
 

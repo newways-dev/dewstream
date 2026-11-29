@@ -118,3 +118,35 @@ describe('CronService.deleteDeactivatedAccounts', () => {
 		expect(prisma.user.deleteMany).toHaveBeenCalledOnce()
 	})
 })
+
+describe('CronService.verifyChannels', () => {
+	it.each([
+		[9, false],
+		[10, true]
+	])('with %i followers verifies the channel: %s', async (followers, verified) => {
+		const prisma = {
+			user: {
+				findMany: vi.fn().mockResolvedValue([
+					{
+						id: 'user-1',
+						isVerified: false,
+						notificationSettings: {}
+					}
+				]),
+				update: vi.fn()
+			},
+			follow: { count: vi.fn().mockResolvedValue(followers) }
+		}
+		const service = new CronService(
+			prisma as any,
+			{ sendVerifyChannel: vi.fn() } as any,
+			{} as any,
+			{} as any,
+			{} as any
+		)
+
+		await service.verifyChannels()
+
+		expect(prisma.user.update.mock.calls.length > 0).toBe(verified)
+	})
+})
