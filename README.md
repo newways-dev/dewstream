@@ -144,11 +144,10 @@ cd dewstream-frontend && npx next typegen && npx tsc --noEmit
 cd dewstream-frontend && npm run build
 ```
 
-The backend has 29 unit tests covering the utilities (session lifetime parsing, boolean parsing, file validation), token generation against a mocked database, the account cleanup job, the Telegram bot launcher and the stream thumbnails. GitHub Actions runs the type checks, both builds and the tests on every push and pull request.
+The backend has 43 unit tests covering the utilities (session lifetime parsing, boolean parsing, file validation), token generation against a mocked database, sign-in with two-factor authentication and deactivated accounts, sign-up when the email cannot be sent, the account cleanup job, the Telegram bot and its launcher, ownership checks and the stream thumbnails. GitHub Actions runs the type checks, both builds and the tests on every push and pull request.
 
 ## Known limitations
 
 - There are no end-to-end tests yet, and the UI has no automated tests.
 - It is not deployed. A real deployment needs the frontend and the backend on the same parent domain, because the session cookie is shared between them.
-- The web manifest has no icons until the app gets its own artwork.
 - Set `NODE_ENV=production` when deploying: in development the GraphQL errors include stack traces.

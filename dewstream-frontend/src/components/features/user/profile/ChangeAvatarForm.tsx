@@ -84,7 +84,7 @@ export function ChangeAvatarForm() {
 							<div className='w-full items-center space-x-6 lg:flex'>
 								<ChannelAvatar
 									channel={{
-										username: user?.username!,
+										username: user?.username ?? '',
 										avatar:
 											field.value instanceof File
 												? URL.createObjectURL(

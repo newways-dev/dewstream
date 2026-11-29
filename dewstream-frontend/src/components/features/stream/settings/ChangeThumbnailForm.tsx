@@ -98,7 +98,7 @@ export function ChangeThumbnailForm({ stream }: ChangeThumbnailFormProps) {
 								/>
 							) : (
 								<Card className='flex h-28 w-full flex-col items-center justify-center rounded-lg'>
-									<ChannelAvatar channel={user!} />
+									{user && <ChannelAvatar channel={user} />}
 								</Card>
 							)}
 							<div className='flex w-full items-center gap-x-3'>

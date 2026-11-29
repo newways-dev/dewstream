@@ -1,6 +1,7 @@
 import { ApolloClient, ApolloLink, InMemoryCache } from '@apollo/client'
 import { createUploadLink } from 'apollo-upload-client'
-import { WebSocketLink } from '@apollo/client/link/ws'
+import { createClient } from 'graphql-ws'
+import { GraphQLWsLink } from '@apollo/client/link/subscriptions'
 import { getMainDefinition } from '@apollo/client/utilities'
 
 import { SERVER_URL, WEBSOCKET_URL } from './constants/url.constants'
@@ -13,12 +14,8 @@ const httpLink = createUploadLink({
 	}
 })
 
-const wsLink = new WebSocketLink({
-	uri: WEBSOCKET_URL,
-	options: {
-		reconnect: true
-	}
-})
+// the server speaks the graphql-transport-ws protocol of the graphql-ws library
+const wsLink = new GraphQLWsLink(createClient({ url: WEBSOCKET_URL }))
 
 const splitLink = ApolloLink.split(
 	({ query }) => {
