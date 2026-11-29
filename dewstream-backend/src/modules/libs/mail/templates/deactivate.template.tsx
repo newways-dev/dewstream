@@ -7,9 +7,10 @@ import { Html } from '@react-email/html'
 interface DeactivateTemplateProps {
 	token: string
 	metadata: SessionMetadata
+	supportEmail: string
 }
 
-export function DeactivateTemplate({ token, metadata }: DeactivateTemplateProps) {
+export function DeactivateTemplate({ token, metadata, supportEmail }: DeactivateTemplateProps) {
 	return (
 		<Html>
 			<Head />
@@ -39,7 +40,7 @@ export function DeactivateTemplate({ token, metadata }: DeactivateTemplateProps)
 
 					<Section className='bg-gray-100 rounded-lg p-6 mb-6'>
 						<Heading 
-							className='text-xl font-semibold text-[#18B9AE]'
+							className='text-xl font-semibold text-[#EC4899]'
 						>
 							Information about the request:
 						</Heading>
@@ -58,10 +59,10 @@ export function DeactivateTemplate({ token, metadata }: DeactivateTemplateProps)
 						<Text className='text-gray-600'>
 							If you have any questions or encounter difficulties, feel free to contact our support team at{' '}
 							<Link 
-								href="mailto:help@katelagutin.com" 
-								className="text-[#18b9ae] underline"
+								href={`mailto:${supportEmail}`} 
+								className="text-[#EC4899] underline"
 							>
-								help@katelagutin.com
+								{supportEmail}
 							</Link>.
 						</Text>
 					</Section>

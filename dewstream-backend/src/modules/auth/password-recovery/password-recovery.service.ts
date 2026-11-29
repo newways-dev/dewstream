@@ -10,6 +10,7 @@ import type { Request } from 'express'
 import { PrismaService } from '@/core/prisma/prisma.service'
 import { TokenType } from '@/generated/prisma/browser'
 import { MailService } from '@/modules/libs/mail/mail.service'
+import { TelegramService } from '@/modules/libs/telegram/telegram.service'
 import { generateToken } from '@/shared/utils/generate-token.util'
 import { getSessionMetadata } from '@/shared/utils/session-metadata.util'
 
@@ -20,7 +21,8 @@ import { ResetPasswordInput } from './inputs/reset-password.input'
 export class PasswordRecoveryService {
 	public constructor(
 		private readonly prismaService: PrismaService,
-		private readonly mailService: MailService
+		private readonly mailService: MailService,
+		private readonly telegramService: TelegramService
 	) {}
 
 	public async resetPassword(
@@ -56,6 +58,16 @@ export class PasswordRecoveryService {
 			resetToken.token,
 			metadata
 		)
+
+		const { notificationSettings, telegramId } = resetToken.user
+
+		if (notificationSettings.telegramNotifications && telegramId) {
+			await this.telegramService.sendPasswordResetToken(
+				telegramId,
+				resetToken.token,
+				metadata
+			)
+		}
 
 		return true
 	}

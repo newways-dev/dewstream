@@ -13,9 +13,10 @@ import * as React from 'react';
 
 interface EnableTwoFactorTemplateProps {
 	domain: string
+	supportEmail: string
 }
 
-export function EnableTwoFactorTemplate({ domain }: EnableTwoFactorTemplateProps) {
+export function EnableTwoFactorTemplate({ domain, supportEmail }: EnableTwoFactorTemplateProps) {
 	const settingsLink = `${domain}/dashboard/settings`
 
 	return (
@@ -42,7 +43,7 @@ export function EnableTwoFactorTemplate({ domain }: EnableTwoFactorTemplateProps
 						</Text>
 						<Link
 							href={settingsLink}
-							className="inline-flex justify-center items-center rounded-md text-sm font-medium text-white bg-[#18B9AE] px-5 py-2 rounded-full"
+							className="inline-flex justify-center items-center rounded-md text-sm font-medium text-white bg-[#EC4899] px-5 py-2 rounded-full"
 						>
 							Go to Account Settings
 						</Link>
@@ -52,10 +53,10 @@ export function EnableTwoFactorTemplate({ domain }: EnableTwoFactorTemplateProps
 						<Text className="text-gray-600">
 							If you have any questions, please contact our support team at{' '}
 							<Link
-								href="mailto:help@katelagutin.com"
-								className="text-[#18b9ae] underline"
+								href={`mailto:${supportEmail}`}
+								className="text-[#EC4899] underline"
 							>
-								help@katelagutin.com
+								{supportEmail}
 							</Link>.
 						</Text>
 					</Section>

@@ -15,6 +15,8 @@ import { useChangeNotificationsSettingsMutation } from '@/graphql/generated/outp
 
 import { useCurrent } from '@/hooks/useCurrent'
 
+import { TELEGRAM_BOT_NAME } from '@/libs/constants/url.constants'
+
 import {
 	type TypeChangeNotificationsSettingsSchema,
 	changeNotificationsSettingsSchema
@@ -43,7 +45,7 @@ export function ChangeNotificationsSettingsForm() {
 
 				if (data.changeNotificationsSettings.telegramAuthToken) {
 					window.open(
-						`https://t.me/DewstreamBot?start=${data.changeNotificationsSettings.telegramAuthToken}`,
+						`https://t.me/${TELEGRAM_BOT_NAME}?start=${data.changeNotificationsSettings.telegramAuthToken}`,
 						'_blank'
 					)
 				}

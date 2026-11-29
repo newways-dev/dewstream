@@ -21,7 +21,11 @@ export class MailService {
 
 	public async sendVerificationToken(email: string, token: string) {
 		const domain = this.configService.getOrThrow<string>('ALLOWED_ORIGIN')
-		const html = await render(VerificationTemplate({ domain, token }))
+		const html = await render(VerificationTemplate({
+			domain,
+			token,
+			supportEmail: this.supportEmail
+		}))
 
 		return this.sendMail(email, 'Account Verification', html)
 	}
@@ -33,7 +37,12 @@ export class MailService {
 	) {
 		const domain = this.configService.getOrThrow<string>('ALLOWED_ORIGIN')
 		const html = await render(
-			PasswordRecoveryTemplate({ domain, token, metadata })
+			PasswordRecoveryTemplate({
+				domain,
+				token,
+				metadata,
+				supportEmail: this.supportEmail
+			})
 		)
 
 		return this.sendMail(email, 'Password Reset', html)
@@ -44,7 +53,11 @@ export class MailService {
 		token: string,
 		metadata: SessionMetadata
 	) {
-		const html = await render(DeactivateTemplate({ token, metadata }))
+		const html = await render(DeactivateTemplate({
+			token,
+			metadata,
+			supportEmail: this.supportEmail
+		}))
 
 		return this.sendMail(email, 'Account Deactivation', html)
 	}
@@ -58,15 +71,24 @@ export class MailService {
 
 	public async sendEnableTwoFactor(email: string) {
 		const domain = this.configService.getOrThrow<string>('ALLOWED_ORIGIN')
-		const html = await render(EnableTwoFactorTemplate({ domain }))
+		const html = await render(EnableTwoFactorTemplate({
+			domain,
+			supportEmail: this.supportEmail
+		}))
 
 		return this.sendMail(email, 'Secure Your Account', html)
 	}
 
 	public async sendVerifyChannel(email: string) {
-		const html = await render(VerifyChannelTemplate())
+		const html = await render(
+			VerifyChannelTemplate({ supportEmail: this.supportEmail })
+		)
 
 		return this.sendMail(email, 'Your Channel Has Been Verified', html)
+	}
+
+	private get supportEmail() {
+		return this.configService.getOrThrow<string>('MAIL_SUPPORT')
 	}
 
 	private sendMail(email: string, subject: string, html: string) {

@@ -5,9 +5,10 @@ import { Html } from '@react-email/html'
 interface VerificationTemplateProps {
 	domain: string
 	token: string
+	supportEmail: string
 }
 
-export function VerificationTemplate({ domain, token }: VerificationTemplateProps) {
+export function VerificationTemplate({ domain, token, supportEmail }: VerificationTemplateProps) {
 	const verificationLink = `${domain}/account/verify?token=${token}`
 
 	return (
@@ -23,7 +24,7 @@ export function VerificationTemplate({ domain, token }: VerificationTemplateProp
 						<Text className='text-base text-black'>
 							Thank you for signing up with Dewstream! To confirm your email address, please click the link below:
 						</Text>
-						<Link href={verificationLink} className='inline-flex justify-center items-center rounded-full text-sm font-medium text-white bg-[#18B9AE] px-5 py-2'>
+						<Link href={verificationLink} className='inline-flex justify-center items-center rounded-full text-sm font-medium text-white bg-[#EC4899] px-5 py-2'>
 							Confirm email
 						</Link>
 					</Section>
@@ -32,10 +33,10 @@ export function VerificationTemplate({ domain, token }: VerificationTemplateProp
 						<Text className='text-gray-600'>
 							If you have any questions or run into any issues, feel free to reach out to our support team at{' '}
 							<Link 
-								href="mailto:help@dewstream.com" 
-								className="text-[#18b9ae] underline"
+								href={`mailto:${supportEmail}`} 
+								className="text-[#EC4899] underline"
 							>
-								help@dewstream.com
+								{supportEmail}
 							</Link>.
 						</Text>
 					</Section>

@@ -80,10 +80,10 @@ describe('CronService.deleteDeactivatedAccounts', () => {
 			},
 			{
 				email: 'b@example.com',
-				telegramId: null,
-				avatar: null,
+				telegramId: null as string | null,
+				avatar: null as string | null,
 				notificationSettings: { telegramNotifications: true },
-				stream: { thumbnailUrl: null }
+				stream: { thumbnailUrl: null as string | null }
 			}
 		])
 
@@ -96,5 +96,25 @@ describe('CronService.deleteDeactivatedAccounts', () => {
 		expect(storage.remove).toHaveBeenCalledWith('avatars/a.webp')
 		expect(storage.remove).toHaveBeenCalledWith('streams/a.webp')
 		expect(storage.remove).toHaveBeenCalledTimes(2)
+	})
+
+	it('still deletes the accounts when an email cannot be sent', async () => {
+		const account = (email: string) => ({
+			email,
+			telegramId: null as string | null,
+			avatar: null as string | null,
+			notificationSettings: { telegramNotifications: false },
+			stream: { thumbnailUrl: null as string | null }
+		})
+		const { service, mail, prisma } = createService([
+			account('a@example.com'),
+			account('b@example.com')
+		])
+		mail.sendAcccountDeletion.mockRejectedValueOnce(new Error('SMTP is down'))
+
+		await service.deleteDeactivatedAccounts()
+
+		expect(mail.sendAcccountDeletion).toHaveBeenCalledTimes(2)
+		expect(prisma.user.deleteMany).toHaveBeenCalledOnce()
 	})
 })

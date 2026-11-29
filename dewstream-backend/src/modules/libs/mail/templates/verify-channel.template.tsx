@@ -11,7 +11,7 @@ import {
 } from '@react-email/components';
 
 
-export function VerifyChannelTemplate() {
+export function VerifyChannelTemplate({ supportEmail }: { supportEmail: string }) {
 	return (
 		<Html>
 		    <Head />
@@ -40,10 +40,10 @@ export function VerifyChannelTemplate() {
 						<Text className="text-gray-600">
 							If you have any questions, reach out to us at{' '}
 							<Link
-								href="mailto:help@dewstream.com"
-								className="text-[#18b9ae] underline"
+								href={`mailto:${supportEmail}`}
+								className="text-[#EC4899] underline"
 							>
-								help@dewstream.com
+								{supportEmail}
 							</Link>.
 						</Text>
 					</Section>

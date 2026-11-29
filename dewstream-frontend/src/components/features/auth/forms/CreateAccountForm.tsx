@@ -49,8 +49,17 @@ export function CreateAccountForm() {
 		onCompleted() {
 			setIsSuccess(true)
 		},
-		onError() {
-			toast.error(t('errorMessage'))
+		onError(error) {
+			// the server says which field is taken, so show that instead of a generic message
+			if (error.message === 'This username is already taken') {
+				toast.error(t('usernameTakenMessage'))
+			} else if (error.message === 'This email is already taken') {
+				toast.error(t('emailTakenMessage'))
+			} else if (error.message === 'Could not send the verification email') {
+				toast.error(t('emailFailedMessage'))
+			} else {
+				toast.error(t('errorMessage'))
+			}
 		}
 	})
 

@@ -11,6 +11,7 @@ import { PrismaService } from '@/core/prisma/prisma.service'
 import { RedisService } from '@/core/redis/redis.service'
 import { TokenType, User } from '@/generated/prisma/client'
 import { MailService } from '@/modules/libs/mail/mail.service'
+import { TelegramService } from '@/modules/libs/telegram/telegram.service'
 import { generateToken } from '@/shared/utils/generate-token.util'
 import { getSessionMetadata } from '@/shared/utils/session-metadata.util'
 import { destroySession } from '@/shared/utils/session.util'
@@ -23,7 +24,8 @@ export class DeactivateService {
 		private readonly prismaService: PrismaService,
 		private readonly redisService: RedisService,
 		private readonly configService: ConfigService,
-		private readonly mailSerivce: MailService
+		private readonly mailSerivce: MailService,
+		private readonly telegramService: TelegramService
 	) {}
 
 	public async deactivate(
@@ -114,6 +116,16 @@ export class DeactivateService {
 			deactivateToken.token,
 			metadata
 		)
+
+		const { notificationSettings, telegramId } = deactivateToken.user
+
+		if (notificationSettings.telegramNotifications && telegramId) {
+			await this.telegramService.sendDeactivateToken(
+				telegramId,
+				deactivateToken.token,
+				metadata
+			)
+		}
 
 		return true
 	}

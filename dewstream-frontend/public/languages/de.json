@@ -185,6 +185,9 @@
 			"submitButton": "Registrieren",
 			"successAlertTitle": "Überprüfen Sie Ihre E-Mail",
 			"successAlertDescription": "Eine Bestätigungs-E-Mail wurde an Ihren Posteingang gesendet. Falls Sie die E-Mail nicht sehen, überprüfen Sie Ihren Spam-Ordner",
+			"usernameTakenMessage": "Dieser Benutzername ist bereits vergeben",
+			"emailTakenMessage": "Diese E-Mail-Adresse ist bereits registriert",
+			"emailFailedMessage": "Die Bestätigungs-E-Mail konnte nicht gesendet werden. Bitte versuche es später erneut.",
 			"errorMessage": "Fehler beim Erstellen des Kontos"
 		},
 		"verify": {

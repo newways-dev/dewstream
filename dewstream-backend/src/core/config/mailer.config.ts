@@ -13,7 +13,7 @@ export function getMailerConfig(configService: ConfigService): MailerOptions {
 			}
 		},
 		defaults: {
-			from: `"Dewstream" <no-reply@katelagutin.com>`
+			from: configService.getOrThrow<string>('MAIL_FROM')
 		}
 	}
 }

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, Logger } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { Action, Command, Ctx, Start, Update } from 'nestjs-telegraf'
 import { Context, Telegraf } from 'telegraf'
@@ -15,6 +15,7 @@ import { MESSAGES } from './telegram.messages'
 @Injectable()
 export class TelegramService extends Telegraf {
 	private readonly _token: string
+	private readonly logger = new Logger(TelegramService.name)
 
 	public constructor(
 		private readonly prismaService: PrismaService,
@@ -39,12 +40,14 @@ export class TelegramService extends Telegraf {
 
 			if (!authToken) {
 				await ctx.replyWithHTML(MESSAGES.invalidToken)
+				return
 			}
 
 			const hasExpired = new Date(authToken.expiresIn) < new Date()
 
 			if (hasExpired) {
 				await ctx.replyWithHTML(MESSAGES.invalidToken)
+				return
 			}
 
 			await this.connectTelegram(authToken.userId, chatId)
@@ -55,14 +58,17 @@ export class TelegramService extends Telegraf {
 				}
 			})
 
-			await ctx.replyWithHTML(MESSAGES.authSuccess, BUTTONS.authSuccess)
+			await ctx.replyWithHTML(
+				MESSAGES.authSuccess,
+				BUTTONS.authSuccess(this.siteUrl)
+			)
 		} else {
 			const user = await this.findUserByChatId(chatId)
 
 			if (user) {
 				return await this.onMe(ctx)
 			} else {
-				await ctx.replyWithHTML(MESSAGES.welcome, BUTTONS.profile)
+				await this.replyWelcome(ctx)
 			}
 		}
 	}
@@ -73,6 +79,11 @@ export class TelegramService extends Telegraf {
 		const chatId = ctx.chat.id.toString()
 
 		const user = await this.findUserByChatId(chatId)
+
+		if (!user) {
+			return await this.replyWelcome(ctx)
+		}
+
 		const followersCount = await this.prismaService.follow.count({
 			where: {
 				followingId: user.id
@@ -81,7 +92,7 @@ export class TelegramService extends Telegraf {
 
 		await ctx.replyWithHTML(
 			MESSAGES.profile(user, followersCount),
-			BUTTONS.profile
+			BUTTONS.profile(this.siteUrl)
 		)
 	}
 
@@ -91,6 +102,11 @@ export class TelegramService extends Telegraf {
 		const chatId = ctx.chat.id.toString()
 
 		const user = await this.findUserByChatId(chatId)
+
+		if (!user) {
+			return await this.replyWelcome(ctx)
+		}
+
 		const follows = await this.prismaService.follow.findMany({
 			where: {
 				followerId: user.id
@@ -100,9 +116,9 @@ export class TelegramService extends Telegraf {
 			}
 		})
 
-		if (user && follows.length) {
+		if (follows.length) {
 			const followsList = follows
-				.map(follow => MESSAGES.follows(follow.following))
+				.map(follow => MESSAGES.follows(this.siteUrl, follow.following))
 				.join('\n')
 
 			const message = `<b>🌟 Channels you're subscribed to:</b>\n\n${followsList}`
@@ -118,10 +134,9 @@ export class TelegramService extends Telegraf {
 		token: string,
 		metadata: SessionMetadata
 	) {
-		await this.telegram.sendMessage(
+		await this.send(
 			chatId,
-			MESSAGES.resetPassword(token, metadata),
-			{ parse_mode: 'HTML' }
+			MESSAGES.resetPassword(this.siteUrl, token, metadata)
 		)
 	}
 
@@ -130,34 +145,27 @@ export class TelegramService extends Telegraf {
 		token: string,
 		metadata: SessionMetadata
 	) {
-		await this.telegram.sendMessage(
-			chatId,
-			MESSAGES.deactivate(token, metadata),
-			{ parse_mode: 'HTML' }
-		)
+		await this.send(chatId, MESSAGES.deactivate(token, metadata))
 	}
 
 	public async sendAccountDeletion(chatId: string) {
-		await this.telegram.sendMessage(chatId, MESSAGES.accountDeleted, {
-			parse_mode: 'HTML'
-		})
+		await this.send(chatId, MESSAGES.accountDeleted(this.siteUrl))
 	}
 
 	public async sendStreamStart(chatId: string, channel: User) {
-		await this.telegram.sendMessage(chatId, MESSAGES.streamStart(channel), {
-			parse_mode: 'HTML'
-		})
+		await this.send(chatId, MESSAGES.streamStart(this.siteUrl, channel))
 	}
 
 	public async sendNewFollowing(chatId: string, follower: User) {
 		const user = await this.findUserByChatId(chatId)
 
-		await this.telegram.sendMessage(
+		await this.send(
 			chatId,
-			MESSAGES.newFollowing(follower, user.followings.length),
-			{
-				parse_mode: 'HTML'
-			}
+			MESSAGES.newFollowing(
+				this.siteUrl,
+				follower,
+				user.followings.length
+			)
 		)
 	}
 
@@ -166,23 +174,38 @@ export class TelegramService extends Telegraf {
 		plan: SponsorshipPlan,
 		sponsor: User
 	) {
-		await this.telegram.sendMessage(
+		await this.send(
 			chatId,
-			MESSAGES.newSponsorship(plan, sponsor),
-			{ parse_mode: 'HTML' }
+			MESSAGES.newSponsorship(this.siteUrl, plan, sponsor)
 		)
 	}
 
 	public async sendEnableTwoFactor(chatId: string) {
-		await this.telegram.sendMessage(chatId, MESSAGES.enableTwoFactor, {
-			parse_mode: 'HTML'
-		})
+		await this.send(chatId, MESSAGES.enableTwoFactor(this.siteUrl))
 	}
 
 	public async sendVerifyChannel(chatId: string) {
-		await this.telegram.sendMessage(chatId, MESSAGES.verifyChannel, {
-			parse_mode: 'HTML'
-		})
+		await this.send(chatId, MESSAGES.verifyChannel)
+	}
+
+	private get siteUrl() {
+		return this.configService.getOrThrow<string>('ALLOWED_ORIGIN')
+	}
+
+	private async replyWelcome(ctx: Context) {
+		await ctx.replyWithHTML(MESSAGES.welcome, BUTTONS.profile(this.siteUrl))
+	}
+
+	// a notification that cannot be delivered (blocked bot, Telegram down)
+	// must not break the action on the website that triggered it
+	private async send(chatId: string, message: string) {
+		try {
+			await this.telegram.sendMessage(chatId, message, {
+				parse_mode: 'HTML'
+			})
+		} catch (error) {
+			this.logger.error(`Telegram message was not sent: ${error}`)
+		}
 	}
 
 	private async connectTelegram(userId: string, chatId: string) {

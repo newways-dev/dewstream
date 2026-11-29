@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, Logger } from '@nestjs/common'
 import { Cron, CronExpression } from '@nestjs/schedule'
 
 import { PrismaService } from '@/core/prisma/prisma.service'
@@ -10,6 +10,8 @@ import { NotificationService } from '../notification/notification.service'
 
 @Injectable()
 export class CronService {
+	private readonly logger = new Logger(CronService.name)
+
 	public constructor(
 		private readonly prismaService: PrismaService,
 		private readonly mailService: MailService,
@@ -38,7 +40,9 @@ export class CronService {
 		})
 
 		for (const user of deactivatedAccounts) {
-			await this.mailService.sendAcccountDeletion(user.email)
+			await this.tryToSend(() =>
+				this.mailService.sendAcccountDeletion(user.email)
+			)
 
 			if (
 				user.notificationSettings.telegramNotifications &&
@@ -78,7 +82,9 @@ export class CronService {
 		})
 
 		for (const user of users) {
-			await this.mailService.sendEnableTwoFactor(user.email)
+			await this.tryToSend(() =>
+				this.mailService.sendEnableTwoFactor(user.email)
+			)
 
 			if (user.notificationSettings.siteNotifications) {
 				await this.notificationService.createEnableTwoFactor(user.id)
@@ -118,7 +124,9 @@ export class CronService {
 					}
 				})
 
-				await this.mailService.sendVerifyChannel(user.email)
+				await this.tryToSend(() =>
+					this.mailService.sendVerifyChannel(user.email)
+				)
 
 				if (user.notificationSettings.siteNotifications) {
 					await this.notificationService.createVerifyChannel(user.id)
@@ -148,5 +156,14 @@ export class CronService {
 				}
 			}
 		})
+	}
+
+	// one undeliverable email must not stop the job for everybody else
+	private async tryToSend(send: () => Promise<unknown>) {
+		try {
+			await send()
+		} catch (error) {
+			this.logger.error(`Email was not sent: ${error}`)
+		}
 	}
 }

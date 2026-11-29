@@ -15,13 +15,17 @@ export const MESSAGES = {
 		`👥 Followers: <b>${followersCount}</b>\n` +
 		`📝 Bio: <b>${user.bio || 'Not specified'}</b>\n\n` +
 		`🔧 Tap the button below to go to your profile settings.`,
-	follows: (user: User) =>
-		`📺 <a href="https://dewstream.com/${user.username}">${user.username}</a>`,
-	resetPassword: (token: string, metadata: SessionMetadata) =>
+	follows: (siteUrl: string, user: User) =>
+		`📺 <a href="${siteUrl}/${user.username}">${user.username}</a>`,
+	resetPassword: (
+		siteUrl: string,
+		token: string,
+		metadata: SessionMetadata
+	) =>
 		`<b>🔒 Password reset</b>\n\n` +
 		`You requested a password reset for your account on <b>Dewstream</b>.\n\n` +
 		`To create a new password, please follow this link:\n\n` +
-		`<b><a href="https://dewstream.com/account/recovery/${token}">Reset password</a></b>\n\n` +
+		`<b><a href="${siteUrl}/account/recovery/${token}">Reset password</a></b>\n\n` +
 		`📅 <b>Request date:</b> ${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString()}\n\n` +
 		`🖥️ <b>Request details:</b>\n\n` +
 		`🌍 <b>Location:</b> ${metadata.location.country}, ${metadata.location.city}\n` +
@@ -50,29 +54,29 @@ export const MESSAGES = {
 		`Thank you for using <b>Dewstream</b>! We're always happy to have you on our platform and hope you'll stay with us. 🚀\n\n` +
 		`Best regards,\n` +
 		`The Dewstream Team`,
-	accountDeleted:
+	accountDeleted: (siteUrl: string) =>
 		`<b>⚠️ Your account has been permanently deleted.</b>\n\n` +
 		`Your account has been completely erased from the Dewstream database. All your data and information have been permanently removed. ❌\n\n` +
 		`🔒 You will no longer receive notifications via Telegram or email.\n\n` +
 		`If you'd like to come back to the platform, you can sign up again using the link below:\n` +
-		`<b><a href="https://dewstream.com/account/create">Sign up for Dewstream</a></b>\n\n` +
+		`<b><a href="${siteUrl}/account/create">Sign up for Dewstream</a></b>\n\n` +
 		`Thank you for being with us! We'll always be happy to see you on the platform. 🚀\n\n` +
 		`Best regards,\n` +
 		`The Dewstream Team`,
-	streamStart: (channel: User) =>
+	streamStart: (siteUrl: string, channel: User) =>
 		`<b>📡 ${channel.displayName}'s channel just went live!</b>\n\n` +
-		`Watch here: <a href="https://dewstream.com/${channel.username}">Go to stream</a>`,
-	newFollowing: (follower: User, followersCount: number) =>
-		`<b>You have a new follower!</b>\n\nIt's <a href="https://dewstream.com/${follower.username}">${follower.displayName}</a>\n\nTotal followers on your channel: ${followersCount}`,
-	newSponsorship: (plan: SponsorshipPlan, sponsor: User) =>
+		`Watch here: <a href="${siteUrl}/${channel.username}">Go to stream</a>`,
+	newFollowing: (siteUrl: string, follower: User, followersCount: number) =>
+		`<b>You have a new follower!</b>\n\nIt's <a href="${siteUrl}/${follower.username}">${follower.displayName}</a>\n\nTotal followers on your channel: ${followersCount}`,
+	newSponsorship: (siteUrl: string, plan: SponsorshipPlan, sponsor: User) =>
 		`<b>🎉 New sponsor!</b>\n\n` +
 		`You've received a new sponsorship on the <b>${plan.title}</b> plan.\n` +
 		`💰 Amount: <b>$${plan.price}</b>\n` +
-		`👤 Sponsor: <a href="https://dewstream.com/${sponsor.username}">${sponsor.displayName}</a>\n` +
+		`👤 Sponsor: <a href="${siteUrl}/${sponsor.username}">${sponsor.displayName}</a>\n` +
 		`📅 Date: <b>${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString()}</b>`,
-	enableTwoFactor:
+	enableTwoFactor: (siteUrl: string) =>
 		`🔐 Secure your account!\n\n` +
-		`Enable two-factor authentication in your <a href="https://dewstream.com/dashboard/settings">account settings</a>.`,
+		`Enable two-factor authentication in your <a href="${siteUrl}/dashboard/settings">account settings</a>.`,
 	verifyChannel:
 		`<b>🎉 Congratulations! Your channel has been verified</b>\n\n` +
 		`We're happy to let you know that your channel is now verified and you've received an official badge.\n\n` +

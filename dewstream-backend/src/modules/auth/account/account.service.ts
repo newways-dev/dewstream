@@ -1,6 +1,8 @@
 import {
 	ConflictException,
 	Injectable,
+	Logger,
+	ServiceUnavailableException,
 	UnauthorizedException
 } from '@nestjs/common'
 import { hash, verify } from 'argon2'
@@ -16,6 +18,8 @@ import { CreateUserInput } from './inputs/create-user.input'
 
 @Injectable()
 export class AccountService {
+	private readonly logger = new Logger(AccountService.name)
+
 	public constructor(
 		private readonly prismaService: PrismaService,
 		private readonly verificationService: VerificationService
@@ -75,7 +79,18 @@ export class AccountService {
 			}
 		})
 
-		await this.verificationService.sendVerificationToken(user)
+		try {
+			await this.verificationService.sendVerificationToken(user)
+		} catch (error) {
+			// without the email the account cannot be confirmed, and keeping it
+			// would block the username and the address for the next attempt
+			await this.prismaService.user.delete({ where: { id: user.id } })
+			this.logger.error(`Verification email was not sent: ${error}`)
+
+			throw new ServiceUnavailableException(
+				'Could not send the verification email'
+			)
+		}
 
 		return true
 	}

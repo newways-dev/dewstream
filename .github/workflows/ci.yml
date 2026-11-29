@@ -43,6 +43,7 @@ jobs:
       NEXT_PUBLIC_WEBSOCKET_URL: ws://localhost:4000/graphql
       NEXT_PUBLIC_MEDIA_URL: https://example.r2.dev
       NEXT_PUBLIC_LIVEKIT_WS_URL: wss://example.livekit.cloud
+      NEXT_PUBLIC_TELEGRAM_BOT_NAME: example_bot
     steps:
       - uses: actions/checkout@v4
 

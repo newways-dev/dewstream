@@ -185,6 +185,9 @@
 			"submitButton": "Sign up",
 			"successAlertTitle": "Check Your Email",
 			"successAlertDescription": "A verification email has been sent to your inbox. If you don't see the email, check your spam folder",
+			"usernameTakenMessage": "This username is already taken",
+			"emailTakenMessage": "This email is already registered",
+			"emailFailedMessage": "We could not send the confirmation email. Please try again later.",
 			"errorMessage": "Error when creating an account"
 		},
 		"verify": {

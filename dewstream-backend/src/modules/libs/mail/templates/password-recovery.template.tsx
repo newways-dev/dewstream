@@ -7,9 +7,10 @@ interface PasswordRecoveryTemplateProps {
 	domain: string
 	token: string
 	metadata: SessionMetadata
+	supportEmail: string
 }
 
-export function PasswordRecoveryTemplate({ domain, token, metadata }: PasswordRecoveryTemplateProps) {
+export function PasswordRecoveryTemplate({ domain, token, metadata, supportEmail }: PasswordRecoveryTemplateProps) {
 	const resetLink = `${domain}/account/recovery/${token}`
 
 	return (
@@ -28,14 +29,14 @@ export function PasswordRecoveryTemplate({ domain, token, metadata }: PasswordRe
 						<Text className="text-black text-base mt-2">
 							To create a new password, click the link below:
 						</Text>
-						<Link href={resetLink} className='inline-flex justify-center items-center rounded-full text-sm font-medium text-white bg-[#18B9AE] px-5 py-2'>
+						<Link href={resetLink} className='inline-flex justify-center items-center rounded-full text-sm font-medium text-white bg-[#EC4899] px-5 py-2'>
 							Reset Your Password
 						</Link>
 					</Section>
 
 					<Section className='bg-gray-100 rounded-lg p-6 mb-6'>
 						<Heading 
-							className='text-xl font-semibold text-[#18B9AE]'
+							className='text-xl font-semibold text-[#EC4899]'
 						>
 							Request Information:
 						</Heading>
@@ -54,10 +55,10 @@ export function PasswordRecoveryTemplate({ domain, token, metadata }: PasswordRe
 						<Text className='text-gray-600'>
 							If you have any questions or encounter difficulties, feel free to contact our support team at{' '}
 							<Link 
-								href="mailto:help@katelagutin.com" 
-								className="text-[#18b9ae] underline"
+								href={`mailto:${supportEmail}`} 
+								className="text-[#EC4899] underline"
 							>
-								help@katelagutin.com
+								{supportEmail}
 							</Link>.
 						</Text>
 					</Section>
