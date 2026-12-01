@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, UnauthorizedException } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import Stripe from 'stripe'
 
@@ -22,11 +22,7 @@ export class WebhookService {
 	) {}
 
 	public async receiveWebhookLivekit(body: string, authorization: string) {
-		const event = await this.livekitService.receiver.receive(
-			body,
-			authorization,
-			true
-		)
+		const event = await this.verifyLivekitEvent(body, authorization)
 
 		if (event.event === 'ingress_started') {
 			const existingStream = await this.prismaService.stream.findUnique({
@@ -114,6 +110,18 @@ export class WebhookService {
 					streamId: stream.id
 				}
 			})
+		}
+	}
+
+	/** Throws unless the body was signed with our LiveKit API secret */
+	private async verifyLivekitEvent(body: string, authorization: string) {
+		try {
+			return await this.livekitService.receiver.receive(
+				body,
+				authorization
+			)
+		} catch {
+			throw new UnauthorizedException('Invalid LiveKit signature')
 		}
 	}
 

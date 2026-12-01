@@ -20,7 +20,7 @@ A live streaming platform in the style of Twitch. Streamers broadcast from OBS, 
 | **Real time** | Live video through LiveKit (RTMP or WHIP in, WebRTC out) and chat over GraphQL subscriptions |
 | **Integrations** | LiveKit, Stripe, S3-compatible storage, SMTP email, a Telegram bot |
 | **Accounts** | Cookie sessions in Redis, email confirmation, two-factor authentication, session management |
-| **Quality** | 59 backend unit tests, type checks and production builds in GitHub Actions |
+| **Quality** | 63 backend unit tests, type checks and production builds in GitHub Actions |
 | **Delivery** | Deployed on a custom domain: Vercel, Render, Neon, Upstash, Resend, Cloudflare R2 |
 
 ### Where to look in the code
@@ -423,11 +423,11 @@ What is still missing is listed under [Known limitations](#known-limitations).
 cd dewstream-backend && npm test
 ```
 
-59 unit tests focus on behaviour that is expensive to get wrong:
+63 unit tests focus on behaviour that is expensive to get wrong:
 
 | Group | What is covered |
 | --- | --- |
-| Access control | Private fields, ownership of links and plans, chat rules |
+| Access control | Private fields, ownership of links and plans, chat rules, webhook signatures |
 | Accounts | Two-factor sign-in, deactivated accounts, sign-up when email fails |
 | Jobs and integrations | Account cleanup, channel verification, Telegram bot and launcher, storage keys |
 | Utilities | Tokens, session lifetime and boolean parsing, file validation, demo data |
